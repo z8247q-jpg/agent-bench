@@ -1,0 +1,97 @@
+{
+  "title": "Refactoring Tasks",
+  "description": "Test the ability to improve code quality while maintaining functionality",
+  "version": "1.0",
+  "tasks": [
+    {
+      "id": "refactor_01",
+      "name": "Extract Method",
+      "category": "refactoring",
+      "difficulty": "easy",
+      "prompt": "Refactor this code by extracting the validation logic into a separate method:\n\n```python\ndef create_user(data):\n    if not data.get('name'):\n        raise ValueError('Name is required')\n    if not data.get('email'):\n        raise ValueError('Email is required')\n    if '@' not in data['email']:\n        raise ValueError('Invalid email')\n    if len(data.get('password', '')) < 8:\n        raise ValueError('Password too short')\n    \n    user = User(name=data['name'], email=data['email'])\n    user.set_password(data['password'])\n    return user\n```",
+      "requirements": ["extract method", "validation", "refactor", "clean code"],
+      "improvements": ["Single responsibility", "Reusable validation", "Cleaner main function"]
+    },
+    {
+      "id": "refactor_02",
+      "name": "Replace Conditional with Polymorphism",
+      "category": "refactoring",
+      "difficulty": "medium",
+      "prompt": "Refactor this code using polymorphism instead of conditionals:\n\n```python\nclass Shape:\n    def __init__(self, shape_type, **kwargs):\n        self.type = shape_type\n        self.params = kwargs\n    \n    def area(self):\n        if self.type == 'circle':\n            return 3.14 * self.params['radius'] ** 2\n        elif self.type == 'rectangle':\n            return self.params['width'] * self.params['height']\n        elif self.type == 'triangle':\n            return 0.5 * self.params['base'] * self.params['height']\n```",
+      "requirements": ["polymorphism", "inheritance", "abstract class", "refactor"],
+      "improvements": ["Open/closed principle", "Easy to add new shapes", "No conditionals"]
+    },
+    {
+      "id": "refactor_03",
+      "name": "Introduce Parameter Object",
+      "category": "refactoring",
+      "difficulty": "medium",
+      "prompt": "Refactor this code by introducing a parameter object:\n\n```python\ndef create_order(customer_name, customer_email, customer_address,\n                 product_name, product_price, quantity,\n                 shipping_method, payment_method):\n    # Create order logic...\n    pass\n\ndef calculate_shipping(customer_address, shipping_method, product_weight):\n    # Calculate shipping logic...\n    pass\n\ndef send_confirmation(customer_name, customer_email, order_id):\n    # Send confirmation logic...\n    pass\n```",
+      "requirements": ["parameter object", "dataclass", "refactor", "reduce parameters"],
+      "improvements": ["Fewer parameters", "Better organization", "Easier to extend"]
+    },
+    {
+      "id": "refactor_04",
+      "name": "Remove Code Duplication",
+      "category": "refactoring",
+      "difficulty": "medium",
+      "prompt": "Refactor this code to remove duplication:\n\n```python\ndef process_csv(file_path):\n    with open(file_path, 'r') as f:\n        reader = csv.DictReader(f)\n        results = []\n        for row in reader:\n            if row['status'] == 'active':\n                results.append({\n                    'name': row['name'].upper(),\n                    'email': row['email'].lower(),\n                    'processed_at': datetime.now().isoformat()\n                })\n    return results\n\ndef process_json(file_path):\n    with open(file_path, 'r') as f:\n        data = json.load(f)\n        results = []\n        for item in data:\n            if item['status'] == 'active':\n                results.append({\n                    'name': item['name'].upper(),\n                    'email': item['email'].lower(),\n                    'processed_at': datetime.now().isoformat()\n                })\n    return results\n```",
+      "requirements": ["duplication", "DRY", "abstraction", "refactor"],
+      "improvements": ["Single processing function", "File reader abstraction", "DRY principle"]
+    },
+    {
+      "id": "refactor_05",
+      "name": "Replace Magic Numbers",
+      "category": "refactoring",
+      "difficulty": "easy",
+      "prompt": "Refactor this code by replacing magic numbers with named constants:\n\n```python\nclass Discount:\n    def calculate(self, price, customer_type):\n        if customer_type == 'premium':\n            return price * 0.8\n        elif customer_type == 'vip':\n            return price * 0.7\n        elif price > 1000:\n            return price * 0.95\n        return price\n    \n    def is_valid(self, age, purchase_count):\n        return age >= 18 and purchase_count >= 5\n```",
+      "requirements": ["magic numbers", "constants", "named values", "refactor"],
+      "improvements": ["Readable constants", "Easy to modify", "Self-documenting code"]
+    },
+    {
+      "id": "refactor_06",
+      "name": "Simplify Complex Conditional",
+      "category": "refactoring",
+      "difficulty": "medium",
+      "prompt": "Refactor this complex conditional logic:\n\n```python\ndef get_shipping_cost(order):\n    if order['country'] == 'US':\n        if order['weight'] < 1:\n            if order['express']:\n                return 15\n            else:\n                return 5\n        elif order['weight'] < 5:\n            if order['express']:\n                return 25\n            else:\n                return 10\n        else:\n            if order['express']:\n                return 40\n            else:\n                return 20\n    elif order['country'] == 'CA':\n        # Similar nested logic...\n        pass\n    else:\n        # International shipping...\n        pass\n```",
+      "requirements": ["simplify", "conditional", "strategy pattern", "lookup table", "refactor"],
+      "improvements": ["Lookup table", "Strategy pattern", "Readable structure"]
+    },
+    {
+      "id": "refactor_07",
+      "name": "Extract Class",
+      "category": "refactoring",
+      "difficulty": "hard",
+      "prompt": "Refactor this god class by extracting responsibilities:\n\n```python\nclass UserManager:\n    def __init__(self, db, email_service, logger):\n        self.db = db\n        self.email_service = email_service\n        self.logger = logger\n    \n    def create_user(self, data):\n        # Validation logic (20 lines)\n        # Database operations (15 lines)\n        # Email sending (10 lines)\n        # Logging (5 lines)\n        pass\n    \n    def update_user(self, user_id, data):\n        # Similar mix of responsibilities\n        pass\n    \n    def delete_user(self, user_id):\n        # Similar mix of responsibilities\n        pass\n    \n    def send_welcome_email(self, user):\n        # Email template logic\n        pass\n    \n    def generate_report(self):\n        # Report generation logic\n        pass\n```",
+      "requirements": ["extract class", "single responsibility", "god class", "refactor"],
+      "improvements": ["UserService", "UserRepository", "EmailService", "ReportGenerator"]
+    },
+    {
+      "id": "refactor_08",
+      "name": "Replace Temp with Query",
+      "category": "refactoring",
+      "difficulty": "easy",
+      "prompt": "Refactor this code by replacing temporary variables with queries:\n\n```python\ndef calculate_order_total(order):\n    base_price = order['quantity'] * order['item_price']\n    discount = max(order['quantity'] - 100, 0) * order['item_price'] * 0.05\n    shipping = min(base_price * 0.1, 100)\n    tax = (base_price - discount) * 0.08\n    \n    total = base_price - discount + shipping + tax\n    return total\n```",
+      "requirements": ["replace temp", "query", "method extraction", "refactor"],
+      "improvements": ["Named methods", "Self-documenting", "Reusable calculations"]
+    },
+    {
+      "id": "refactor_09",
+      "name": "Decompose Conditional",
+      "category": "refactoring",
+      "difficulty": "medium",
+      "prompt": "Refactor this complex conditional by decomposing it:\n\n```python\ndef get_discount(customer, order):\n    if (customer.is_premium and \n        customer.years_member > 2 and \n        order.total > 100 and \n        not order.has_sale_items and \n        datetime.now().month in [11, 12]):\n        return 0.25\n    elif (customer.is_premium and \n          order.total > 50 and \n          not order.has_sale_items):\n        return 0.15\n    elif order.total > 200:\n        return 0.10\n    return 0\n```",
+      "requirements": ["decompose", "conditional", "extract method", "refactor"],
+      "improvements": ["Named conditions", "Clear logic", "Easy to test"]
+    },
+    {
+      "id": "refactor_10",
+      "name": "Introduce Null Object",
+      "category": "refactoring",
+      "difficulty": "hard",
+      "prompt": "Refactor this code to use the Null Object pattern:\n\n```python\nclass User:\n    def __init__(self, name, email, permissions=None):\n        self.name = name\n        self.email = email\n        self.permissions = permissions or []\n    \n    def has_permission(self, perm):\n        return perm in self.permissions\n\ndef get_user_greeting(user_id):\n    user = db.get_user(user_id)\n    if user is None:\n        return 'Hello, Guest'\n    if user.has_permission('admin'):\n        return f'Welcome back, Admin {user.name}'\n    return f'Hello, {user.name}'\n\ndef process_request(user_id, action):\n    user = db.get_user(user_id)\n    if user is None:\n        if action == 'read':\n            return allow_public_access()\n        else:\n            raise PermissionError('Login required')\n    if not user.has_permission(action):\n        raise PermissionError('Insufficient permissions')\n    return perform_action(action)\n```",
+      "requirements": ["null object", "pattern", "refactor", "reduce conditionals"],
+      "improvements": ["GuestUser class", "NullUser class", "No None checks"]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "title": "Architecture Design Tasks",
+  "description": "Test the ability to design software architectures and system designs",
+  "version": "1.0",
+  "tasks": [
+    {
+      "id": "arch_01",
+      "name": "URL Shortener",
+      "category": "architecture",
+      "difficulty": "medium",
+      "prompt": "Design the architecture for a URL shortener service like bit.ly. Include:\n1. High-level system components\n2. Database schema\n3. API endpoints\n4. Key algorithms (URL generation, redirection)\n5. Scalability considerations",
+      "requirements": ["architecture", "database", "api", "scalability", "system design"],
+      "expected_components": ["API Gateway", "URL Service", "Database", "Cache", "Analytics"]
+    },
+    {
+      "id": "arch_02",
+      "name": "Chat Application",
+      "category": "architecture",
+      "difficulty": "hard",
+      "prompt": "Design the architecture for a real-time chat application like Slack. Include:\n1. WebSocket vs HTTP polling\n2. Message storage and retrieval\n3. User presence system\n4. Group chat vs direct messages\n5. File sharing architecture\n6. Push notifications",
+      "requirements": ["websocket", "real-time", "presence", "group chat", "file sharing", "notifications"],
+      "expected_components": ["WebSocket Server", "Message Queue", "User Service", "File Storage", "Notification Service"]
+    },
+    {
+      "id": "arch_03",
+      "name": "E-Commerce Platform",
+      "category": "architecture",
+      "difficulty": "hard",
+      "prompt": "Design the architecture for an e-commerce platform like Amazon. Include:\n1. Microservices decomposition\n2. Product catalog service\n3. Shopping cart service\n4. Order processing pipeline\n5. Payment integration\n6. Inventory management\n7. Recommendation engine",
+      "requirements": ["microservices", "catalog", "cart", "order", "payment", "inventory", "recommendation"],
+      "expected_components": ["API Gateway", "Product Service", "Cart Service", "Order Service", "Payment Service", "Inventory Service"]
+    },
+    {
+      "id": "arch_04",
+      "name": "Task Queue System",
+      "category": "architecture",
+      "difficulty": "medium",
+      "prompt": "Design a distributed task queue system like Celery or Sidekiq. Include:\n1. Task producer and consumer architecture\n2. Queue management (priority, delayed, retry)\n3. Worker scaling strategy\n4. Task result storage\n5. Monitoring and observability",
+      "requirements": ["task queue", "distributed", "worker", "priority", "retry", "monitoring"],
+      "expected_components": ["Producer", "Queue", "Worker", "Result Backend", "Monitor"]
+    },
+    {
+      "id": "arch_05",
+      "name": "Content Delivery Network",
+      "category": "architecture",
+      "difficulty": "hard",
+      "prompt": "Design a simplified CDN architecture. Include:\n1. Edge server placement strategy\n2. Content caching and invalidation\n3. Origin server protection\n4. Geographic routing\n5. Cache hit optimization\n6. Purge mechanisms",
+      "requirements": ["cdn", "edge", "caching", "routing", "invalidation", "geographic"],
+      "expected_components": ["Edge Servers", "Origin Shield", "DNS Router", "Cache Layer", "Purge System"]
+    },
+    {
+      "id": "arch_06",
+      "name": "Logging System",
+      "category": "architecture",
+      "difficulty": "medium",
+      "prompt": "Design a centralized logging system for a microservices architecture. Include:\n1. Log collection agents\n2. Log aggregation and parsing\n3. Storage strategy (hot/warm/cold)\n4. Search and query capabilities\n5. Alerting rules\n6. Retention policies",
+      "requirements": ["logging", "microservices", "aggregation", "storage", "search", "alerting"],
+      "expected_components": ["Log Agent", "Aggregator", "Storage", "Search Engine", "Alert Manager"]
+    },
+    {
+      "id": "arch_07",
+      "name": "Rate Limiter",
+      "category": "architecture",
+      "difficulty": "medium",
+      "prompt": "Design a distributed rate limiting system. Include:\n1. Rate limiting algorithms (token bucket, sliding window)\n2. Distributed counting strategy\n3. Multiple rate limit tiers\n4. Graceful degradation\n5. Client identification methods",
+      "requirements": ["rate limiting", "distributed", "token bucket", "sliding window", "tier"],
+      "expected_components": ["Rate Limiter", "Counter Store", "Rule Engine", "Client Identifier"]
+    },
+    {
+      "id": "arch_08",
+      "name": "Search Engine",
+      "category": "architecture",
+      "difficulty": "hard",
+      "prompt": "Design the architecture for a search engine. Include:\n1. Web crawling pipeline\n2. Indexing strategy\n3. Query processing\n4. Ranking algorithm\n5. Autocomplete suggestions\n6. Spell correction",
+      "requirements": ["search", "crawling", "indexing", "ranking", "autocomplete", "spell correction"],
+      "expected_components": ["Crawler", "Indexer", "Query Processor", "Ranker", "Suggestion Service"]
+    },
+    {
+      "id": "arch_09",
+      "name": "Notification System",
+      "category": "architecture",
+      "difficulty": "medium",
+      "prompt": "Design a multi-channel notification system. Include:\n1. Channel abstraction (email, SMS, push, in-app)\n2. Template management\n3. User preference handling\n4. Delivery tracking\n5. Retry logic\n6. Rate limiting per channel",
+      "requirements": ["notification", "multi-channel", "template", "preferences", "tracking", "retry"],
+      "expected_components": ["Notification Service", "Channel Adapters", "Template Engine", "Preference Store", "Delivery Tracker"]
+    },
+    {
+      "id": "arch_10",
+      "name": "Feature Flag System",
+      "category": "architecture",
+      "difficulty": "medium",
+      "prompt": "Design a feature flag management system. Include:\n1. Flag evaluation engine\n2. User targeting rules\n3. Gradual rollout strategy\n4. A/B testing integration\n5. Flag lifecycle management\n6. SDK design for client libraries",
+      "requirements": ["feature flag", "targeting", "rollout", "a/b testing", "lifecycle", "sdk"],
+      "expected_components": ["Flag Service", "Rule Engine", "Targeting System", "SDK", "Admin UI"]
+    }
+  ]
+}

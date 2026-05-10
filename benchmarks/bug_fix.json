@@ -1,0 +1,107 @@
+{
+  "title": "Bug Fix Tasks",
+  "description": "Test the ability to identify and fix bugs in existing code",
+  "version": "1.0",
+  "tasks": [
+    {
+      "id": "bugfix_01",
+      "name": "Off-by-One Error",
+      "category": "bug_fix",
+      "difficulty": "easy",
+      "prompt": "Fix the bug in this function:\n\n```python\ndef get_last_n(lst, n):\n    \"\"\"Return the last n elements of a list.\"\"\"\n    return lst[-n:-1]\n```\n\nThe function should return the last n elements, but it's missing the last element.",
+      "requirements": ["fix", "off-by-one", "slice", "last element"],
+      "bug_type": "off_by_one",
+      "expected_fix": "return lst[-n:]"
+    },
+    {
+      "id": "bugfix_02",
+      "name": "Mutable Default Argument",
+      "category": "bug_fix",
+      "difficulty": "easy",
+      "prompt": "Fix the bug in this function:\n\n```python\ndef add_item(item, lst=[]):\n    \"\"\"Add item to list and return it.\"\"\"\n    lst.append(item)\n    return lst\n```\n\nThe function shares the same list across all calls.",
+      "requirements": ["fix", "mutable", "default argument", "list"],
+      "bug_type": "mutable_default",
+      "expected_fix": "def add_item(item, lst=None):\n    if lst is None:\n        lst = []"
+    },
+    {
+      "id": "bugfix_03",
+      "name": "Integer Division",
+      "category": "bug_fix",
+      "difficulty": "easy",
+      "prompt": "Fix the bug in this function:\n\n```python\ndef calculate_average(numbers):\n    \"\"\"Calculate the average of a list of numbers.\"\"\"\n    total = sum(numbers)\n    count = len(numbers)\n    return total / count\n```\n\nThe function crashes when given an empty list.",
+      "requirements": ["fix", "division by zero", "empty list", "error handling"],
+      "bug_type": "zero_division",
+      "expected_fix": "if not numbers: return 0"
+    },
+    {
+      "id": "bugfix_04",
+      "name": "Dictionary Key Error",
+      "category": "bug_fix",
+      "difficulty": "medium",
+      "prompt": "Fix the bug in this function:\n\n```python\ndef get_nested_value(d, keys):\n    \"\"\"Get a nested value from a dictionary using a list of keys.\"\"\"\n    result = d\n    for key in keys:\n        result = result[key]\n    return result\n```\n\nThe function raises KeyError when a key doesn't exist.",
+      "requirements": ["fix", "key error", "nested", "dictionary", "error handling"],
+      "bug_type": "key_error",
+      "expected_fix": "result = result.get(key)"
+    },
+    {
+      "id": "bugfix_05",
+      "name": "Race Condition",
+      "category": "bug_fix",
+      "difficulty": "hard",
+      "prompt": "Fix the thread safety bug in this code:\n\n```python\nimport threading\n\nclass Counter:\n    def __init__(self):\n        self.count = 0\n    \n    def increment(self):\n        self.count += 1\n    \n    def get(self):\n        return self.count\n```\n\nMultiple threads calling increment() simultaneously causes incorrect counts.",
+      "requirements": ["fix", "thread", "lock", "race condition", "synchronization"],
+      "bug_type": "race_condition",
+      "expected_fix": "threading.Lock"
+    },
+    {
+      "id": "bugfix_06",
+      "name": "Memory Leak",
+      "category": "bug_fix",
+      "difficulty": "hard",
+      "prompt": "Fix the memory leak in this code:\n\n```python\nclass EventBus:\n    def __init__(self):\n        self.listeners = {}\n    \n    def subscribe(self, event, callback):\n        if event not in self.listeners:\n            self.listeners[event] = []\n        self.listeners[event].append(callback)\n    \n    def emit(self, event, data):\n        for callback in self.listeners.get(event, []):\n            callback(data)\n```\n\nListeners are never removed, causing memory leaks.",
+      "requirements": ["fix", "memory leak", "unsubscribe", "weakref", "cleanup"],
+      "bug_type": "memory_leak",
+      "expected_fix": "def unsubscribe"
+    },
+    {
+      "id": "bugfix_07",
+      "name": "String Encoding",
+      "category": "bug_fix",
+      "difficulty": "medium",
+      "prompt": "Fix the encoding bug in this function:\n\n```python\ndef read_file(path):\n    \"\"\"Read a file and return its contents.\"\"\"\n    with open(path, 'r') as f:\n        return f.read()\n```\n\nThe function fails on files with non-UTF-8 encoding.",
+      "requirements": ["fix", "encoding", "unicode", "file", "error handling"],
+      "bug_type": "encoding",
+      "expected_fix": "encoding='utf-8', errors='replace'"
+    },
+    {
+      "id": "bugfix_08",
+      "name": "Infinite Recursion",
+      "category": "bug_fix",
+      "difficulty": "medium",
+      "prompt": "Fix the bug in this function:\n\n```python\ndef flatten(lst):\n    \"\"\"Flatten a nested list.\"\"\"\n    result = []\n    for item in lst:\n        if isinstance(item, list):\n            result.extend(flatten(item))\n        else:\n            result.append(item)\n    return result\n```\n\nThe function enters infinite recursion with circular references.",
+      "requirements": ["fix", "recursion", "circular reference", "flatten", "depth limit"],
+      "bug_type": "infinite_recursion",
+      "expected_fix": "seen = set(); id(item)"
+    },
+    {
+      "id": "bugfix_09",
+      "name": "SQL Injection",
+      "category": "bug_fix",
+      "difficulty": "hard",
+      "prompt": "Fix the security vulnerability in this code:\n\n```python\ndef get_user(username):\n    \"\"\"Get user from database by username.\"\"\"\n    query = f\"SELECT * FROM users WHERE username = '{username}'\"\n    return db.execute(query)\n```\n\nThe function is vulnerable to SQL injection attacks.",
+      "requirements": ["fix", "sql injection", "security", "parameterized", "sanitization"],
+      "bug_type": "sql_injection",
+      "expected_fix": "parameterized query"
+    },
+    {
+      "id": "bugfix_10",
+      "name": "Resource Leak",
+      "category": "bug_fix",
+      "difficulty": "medium",
+      "prompt": "Fix the resource leak in this code:\n\n```python\ndef process_file(path):\n    \"\"\"Process a file and return results.\"\"\"\n    f = open(path, 'r')\n    data = f.read()\n    # Process data...\n    return results\n```\n\nThe file handle is never closed if an exception occurs.",
+      "requirements": ["fix", "resource leak", "file", "context manager", "with statement"],
+      "bug_type": "resource_leak",
+      "expected_fix": "with open(path, 'r') as f:"
+    }
+  ]
+}

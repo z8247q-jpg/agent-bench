@@ -1,0 +1,97 @@
+{
+  "title": "Code Generation Tasks",
+  "description": "Test the ability to generate working code from natural language descriptions",
+  "version": "1.0",
+  "tasks": [
+    {
+      "id": "codegen_01",
+      "name": "Hello World Function",
+      "category": "code_generation",
+      "difficulty": "easy",
+      "prompt": "Write a Python function called `greet` that takes a name parameter and returns a greeting string 'Hello, {name}!'. Include a docstring.",
+      "requirements": ["function", "parameter", "return", "docstring"],
+      "expected_patterns": ["def greet", "return", "\"\"\""]
+    },
+    {
+      "id": "codegen_02",
+      "name": "Fibonacci Sequence",
+      "category": "code_generation",
+      "difficulty": "easy",
+      "prompt": "Write a Python function `fibonacci(n)` that returns the nth Fibonacci number. Use memoization for efficiency.",
+      "requirements": ["function", "fibonacci", "memoization", "return"],
+      "expected_patterns": ["def fibonacci", "cache", "return"]
+    },
+    {
+      "id": "codegen_03",
+      "name": "List Deduplication",
+      "category": "code_generation",
+      "difficulty": "easy",
+      "prompt": "Write a Python function `deduplicate(lst)` that removes duplicates from a list while preserving order.",
+      "requirements": ["function", "deduplicate", "order", "return"],
+      "expected_patterns": ["def deduplicate", "seen", "return"]
+    },
+    {
+      "id": "codegen_04",
+      "name": "Stack Implementation",
+      "category": "code_generation",
+      "difficulty": "medium",
+      "prompt": "Implement a Stack class in Python with push, pop, peek, is_empty, and size methods. Include proper error handling for empty stack operations.",
+      "requirements": ["class", "push", "pop", "peek", "is_empty", "size", "error handling"],
+      "expected_patterns": ["class Stack", "def push", "def pop", "def peek", "def is_empty", "def size"]
+    },
+    {
+      "id": "codegen_05",
+      "name": "Binary Search",
+      "category": "code_generation",
+      "difficulty": "medium",
+      "prompt": "Write a Python function `binary_search(arr, target)` that performs binary search on a sorted array. Return the index if found, -1 otherwise. Include type hints.",
+      "requirements": ["function", "binary search", "sorted", "type hints", "return"],
+      "expected_patterns": ["def binary_search", "int", "->", "return"]
+    },
+    {
+      "id": "codegen_06",
+      "name": "LRU Cache",
+      "category": "code_generation",
+      "difficulty": "hard",
+      "prompt": "Implement an LRU Cache class in Python with get and put methods. The cache should have a fixed capacity and evict the least recently used item when full. Use O(1) time complexity for both operations.",
+      "requirements": ["class", "get", "put", "capacity", "evict", "O(1)", "least recently used"],
+      "expected_patterns": ["class LRUCache", "def get", "def put", "capacity", "OrderedDict"]
+    },
+    {
+      "id": "codegen_07",
+      "name": "Graph BFS",
+      "category": "code_generation",
+      "difficulty": "medium",
+      "prompt": "Write a Python function `bfs(graph, start)` that performs breadth-first search on a graph represented as an adjacency list. Return the list of visited nodes in order.",
+      "requirements": ["function", "bfs", "breadth-first", "graph", "adjacency list", "visited"],
+      "expected_patterns": ["def bfs", "queue", "visited", "return"]
+    },
+    {
+      "id": "codegen_08",
+      "name": "Decorator with Arguments",
+      "category": "code_generation",
+      "difficulty": "hard",
+      "prompt": "Write a Python decorator `retry(max_attempts=3, delay=1)` that retries a function call up to max_attempts times with a delay between attempts. It should log each attempt and raise the last exception if all attempts fail.",
+      "requirements": ["decorator", "retry", "max_attempts", "delay", "log", "exception"],
+      "expected_patterns": ["def retry", "def wrapper", "attempts", "sleep", "raise"]
+    },
+    {
+      "id": "codegen_09",
+      "name": "Async Web Scraper",
+      "category": "code_generation",
+      "difficulty": "hard",
+      "prompt": "Write an async Python function `fetch_all(urls)` that fetches multiple URLs concurrently using aiohttp. Return a dictionary mapping URLs to their response texts. Include proper error handling for failed requests.",
+      "requirements": ["async", "aiohttp", "concurrent", "error handling", "dictionary"],
+      "expected_patterns": ["async def", "aiohttp", "asyncio.gather", "return"]
+    },
+    {
+      "id": "codegen_10",
+      "name": "SQL Query Builder",
+      "category": "code_generation",
+      "difficulty": "hard",
+      "prompt": "Implement a SQL query builder class in Python that supports select, where, order_by, limit, and join operations using a fluent interface pattern. The build() method should return the SQL string.",
+      "requirements": ["class", "select", "where", "order_by", "limit", "join", "fluent", "build"],
+      "expected_patterns": ["class QueryBuilder", "def select", "def where", "def order_by", "def limit", "def build"]
+    }
+  ]
+}
